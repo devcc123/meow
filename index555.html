@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive;
+  background: linear-gradient(180deg, #ffe0ec, #fff);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* 💕 Falling Hearts */
+.heart {
+  position: fixed;
+  top: -20px;
+  font-size: 20px;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+
+/* Header */
+h1 { color: #ff477e; margin-top: 20px; }
+.subtitle { color: #ff7096; }
+
+/* 🐱 Animated Cats */
+.cat-zone {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 20px;
+}
+.cat-zone img {
+  width: 120px;
+  animation: float 3s infinite;
+}
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+
+/* 💌 Envelope */
+.envelope-wrapper { width: 300px; margin: auto; }
+.envelope {
+  background: #ffb3c1;
+  height: 200px;
+  border-radius: 12px;
+  cursor: pointer;
+  position: relative;
+}
+.flap {
+  height: 100px;
+  background: #ff8fab;
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+  transform-origin: top;
+  transition: 0.6s;
+}
+.letter {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  background: white;
+  border-radius: 10px;
+  height: 0;
+  overflow: hidden;
+  transition: 0.6s;
+}
+.envelope.open .flap { transform: rotateX(180deg); }
+.envelope.open .letter { height: 150px; }
+.letter-content { padding: 15px; color: #ff477e; }
+
+/* Letter buttons */
+button {
+  background: #ff7096;
+  border: none;
+  color: white;
+  padding: 6px 14px;
+  margin: 5px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* 📱 WhatsApp Chat */
+.chat {
+  max-width: 320px;
+  margin: 30px auto;
+  text-align: left;
+}
+.msg {
+  padding: 10px 14px;
+  margin: 8px;
+  border-radius: 15px;
+  font-size: 0.9rem;
+  max-width: 80%;
+}
+.me {
+  background: #dcf8c6;
+  margin-left: auto;
+}
+.you {
+  background: #fff;
+  border: 1px solid #eee;
+}
+
+/* ⌨️ Typing Indicator */
+.typing {
+  display: inline-flex;
+  gap: 4px;
+  padding: 10px 14px;
+  background: #fff;
+  border-radius: 15px;
+  border: 1px solid #eee;
+  margin: 8px;
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  background: #999;
+  border-radius: 50%;
+  animation: blink 1.4s infinite both;
+}
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes blink {
+  0% { opacity: .2; }
+  20% { opacity: 1; }
+  100% { opacity: .2; }
+}
+
+/* 🤣 Stickers */
+.stickers {
+  position: fixed;
+  bottom: 10px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+.stickers img {
+  width: 60px;
+  animation: pop 3s infinite;
+  cursor: pointer;
+}
+@keyframes pop {
+  50% { transform: scale(1.15); }
+}
+
+footer {
+  margin: 100px 0 40px;
+  color: #ff7096;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Happy New Year 💕</h1>
+<p class="subtitle">Devi 💖 × Your Love ✨</p>
+
+<!-- 🐱 Online Cat GIFs -->
+<div class="cat-zone">
+  <img src="https://i.pinimg.com/originals/a6/da/98/a6da9850822d7e0dfdd7b3f985f802ee.jpg">
+  <img src="https://tse1.mm.bing.net/th/id/OIP.EsCyizyX2ISvKB9wzq8xSAHaIT?rs=1&pid=ImgDetMain&o=7&rm=3">
+</div>
+
+<!-- 💌 Envelope with Multiple Letters -->
+<div class="envelope-wrapper">
+  <div class="envelope" id="env" onclick="toggleLetter()">
+    <div class="flap"></div>
+    <div class="letter">
+      <div class="letter-content" id="letterText"></div>
+    </div>
+  </div>
+  <button onclick="prevLetter()">⬅ Prev</button>
+  <button onclick="nextLetter()">Next ➡</button>
+</div>
+
+<!-- 📱 WhatsApp Chat with Typing Effect -->
+<div class="chat" id="chat">
+  <div class="msg you">Happy New Year 😳💖</div>
+</div>
+
+<!-- 🤣 Online Stickers -->
+<div class="stickers">
+  <img src="https://media.tenor.com/Z8q0z6x7G8AAAAAC/cute-cat.gif">
+  <img src="https://media.tenor.com/2KX2bC8q3kAAAAAC/cat-kiss.gif">
+  <img src="https://media.tenor.com/1zjzjzjzjzAAAAAC/cat-love.gif">
+</div>
+
+<footer>
+  Made with ❤️, cats & chaos
+</footer>
+
+<script>
+/* 💕 Falling Hearts */
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerText = "💖";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.animationDuration = (3 + Math.random()*3) + "s";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 6000);
+}, 400);
+
+/* 💌 Letters */
+const letters = [
+  "💌 Dear Love,<br><br>Another year with you is my favorite blessing ❤️",
+  "🐱 You + Me = chaos, laughter & endless love 😌",
+  "✨ No matter the year, I choose YOU 💖"
+];
+let index = 0;
+document.getElementById("letterText").innerHTML = letters[index];
+
+function toggleLetter() {
+  document.getElementById("env").classList.toggle("open");
+}
+function nextLetter() {
+  index = (index + 1) % letters.length;
+  document.getElementById("letterText").innerHTML = letters[index];
+}
+function prevLetter() {
+  index = (index - 1 + letters.length) % letters.length;
+  document.getElementById("letterText").innerHTML = letters[index];
+}
+
+/* 📱 WhatsApp Typing Effect */
+const chat = document.getElementById("chat");
+
+function typingThenMessage(text, sender, typingTime = 1500) {
+  const typing = document.createElement("div");
+  typing.className = "typing";
+  typing.innerHTML = `<div class="dot"></div><div class="dot"></div><div class="dot"></div>`;
+  chat.appendChild(typing);
+
+  setTimeout(() => {
+    typing.remove();
+    const msg = document.createElement("div");
+    msg.className = `msg ${sender}`;
+    msg.innerText = text;
+    chat.appendChild(msg);
+    chat.scrollTop = chat.scrollHeight;
+  }, typingTime);
+}
+
+setTimeout(() => typingThenMessage("As long as it’s with you 😌", "me"), 1200);
+setTimeout(() => typingThenMessage("Forever us? 🐱💖", "you"), 3500);
+setTimeout(() => typingThenMessage("Forever ❤️", "me"), 6000);
+</script>
+
+</body>
+</html>
